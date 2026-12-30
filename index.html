@@ -11,12 +11,20 @@
 </head>
 <body>
 
+  <!-- HEADER -->
   <header class="topbar">
     <a class="brand" href="#home">ANY JOB</a>
-    <button class="login-btn" id="loginBtn" type="button">Sign In</button>
+    <div class="header-actions">
+      <button id="profileNavBtn" class="profile-nav-btn" type="button" hidden>
+        My Profile
+      </button>
+      <button class="login-btn" id="loginBtn" type="button">Sign In</button>
+    </div>
   </header>
 
   <main id="home">
+
+    <!-- HOME -->
     <section class="hero">
       <div class="hero-content">
         <span class="tag">YOUR PROFESSIONAL COMMUNITY</span>
@@ -33,76 +41,246 @@
       </div>
     </section>
 
+    <!-- FEATURES -->
     <section class="features">
       <h2>Explore ANY JOB</h2>
-
       <div class="feature-grid">
-        <div class="feature-card">
+        <a class="feature-card" href="#members">
           👥
           <h3>Members</h3>
           <p>Build connections</p>
-        </div>
+        </a>
 
-        <div class="feature-card">
+        <a class="feature-card" href="#jobs">
           💼
           <h3>Job Circulars</h3>
           <p>Find opportunities</p>
-        </div>
+        </a>
 
-        <div class="feature-card">
+        <a class="feature-card" href="#contact">
           ✉️
-          <h3>Email Members</h3>
+          <h3>Contact</h3>
           <p>Stay connected</p>
-        </div>
+        </a>
 
-        <div class="feature-card">
+        <a class="feature-card" href="#updates">
           📢
           <h3>Announcements</h3>
           <p>Get updates</p>
-        </div>
+        </a>
       </div>
     </section>
+
+    <!-- MEMBER NETWORK -->
+    <section id="members" class="content-section">
+      <div class="section-heading">
+        <span class="section-icon">👥</span>
+        <h2>Professional Network</h2>
+        <p>Discover approved ANY JOB community members.</p>
+      </div>
+
+      <div id="memberAccessMessage" class="notice">
+        Sign in and receive membership approval to explore the network.
+      </div>
+
+      <div id="membersList" class="content-grid"></div>
+      <p id="membersMessage" class="status-message" aria-live="polite"></p>
+    </section>
+
+    <!-- JOBS -->
+    <section id="jobs" class="content-section">
+      <div class="section-heading">
+        <span class="section-icon">💼</span>
+        <h2>Job Circulars</h2>
+        <p>Explore career and professional opportunities.</p>
+      </div>
+
+      <div id="jobAccessMessage" class="notice">
+        Sign in to explore community job opportunities.
+      </div>
+
+      <div id="jobsList" class="content-grid"></div>
+      <p id="jobsMessage" class="status-message" aria-live="polite"></p>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section id="updates" class="content-section">
+      <div class="section-heading">
+        <span class="section-icon">📢</span>
+        <h2>Announcements</h2>
+        <p>Important news and community updates.</p>
+      </div>
+
+      <div id="updatesAccessMessage" class="notice">
+        Sign in to view community announcements.
+      </div>
+
+      <div id="announcementsList" class="content-grid"></div>
+      <p id="updatesMessage" class="status-message" aria-live="polite"></p>
+    </section>
+
+    <!-- MY PROFILE -->
+    <section id="profile" class="content-section">
+      <div class="section-heading">
+        <span class="section-icon">👤</span>
+        <h2>My Profile</h2>
+        <p>Your professional identity on ANY JOB.</p>
+      </div>
+
+      <div id="profileAccessMessage" class="notice">
+        Sign in with Google to access your profile.
+      </div>
+
+      <div id="profileDisplay" class="profile-display" hidden>
+        <div class="profile-avatar" id="profileAvatar">AJ</div>
+        <h3 id="displayName">Member Name</h3>
+        <p id="displayTitle"></p>
+        <p id="displayOrganization"></p>
+        <p id="displayLocation"></p>
+        <p id="displayEmail"></p>
+        <p id="displayPhone"></p>
+        <p id="displayBio"></p>
+        <p id="displayStatus" class="membership-status"></p>
+
+        <button id="editProfileBtn" class="action-btn" type="button">
+          Edit My Profile
+        </button>
+      </div>
+    </section>
+
+    <!-- REGISTRATION / PROFILE EDIT FORM -->
+    <section id="registrationSection" class="registration-section" hidden>
+      <div class="registration-card">
+        <h2 id="profileFormHeading">Complete Your Profile</h2>
+        <p>Build your professional identity with ANY JOB.</p>
+
+        <form id="profileForm">
+
+          <label for="fullName">Full Name *</label>
+          <input id="fullName" type="text" required maxlength="100">
+
+          <label for="phone">Mobile Number *</label>
+          <input id="phone" type="tel" required maxlength="25">
+
+          <label for="professionalTitle">Professional Title *</label>
+          <input id="professionalTitle" type="text"
+            required maxlength="100"
+            placeholder="Teacher, Engineer, Student...">
+
+          <label for="organization">Organization</label>
+          <input id="organization" type="text"
+            maxlength="120"
+            placeholder="Company or institution">
+
+          <label for="location">Location *</label>
+          <input id="location" type="text"
+            required maxlength="100"
+            placeholder="City, Country">
+
+          <label for="bio">Short Biography</label>
+          <textarea id="bio" rows="4" maxlength="500"
+            placeholder="Tell us about yourself"></textarea>
+
+          <button type="submit" class="form-submit-btn" id="saveProfileBtn">
+            Submit Profile
+          </button>
+
+          <button type="button" id="cancelProfileBtn" class="cancel-btn">
+            Cancel
+          </button>
+
+          <p id="profileMessage" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="content-section">
+      <div class="section-heading">
+        <span class="section-icon">✉️</span>
+        <h2>Contact ANY JOB</h2>
+        <p>Questions, suggestions or partnership enquiries?</p>
+      </div>
+
+      <div class="contact-card">
+        <h3>Stay Connected</h3>
+        <p>
+          Contact the ANY JOB community administration for
+          assistance with membership and opportunities.
+        </p>
+        <p id="contactEmailMessage">
+          Please use the official contact email supplied by the ANY JOB administrator.
+        </p>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="admin" class="content-section" hidden>
+      <div class="section-heading">
+        <span class="section-icon">🛡️</span>
+        <h2>Administration</h2>
+        <p>Manage community activities.</p>
+      </div>
+
+      <div id="adminAccessMessage" class="notice">
+        Administrator access required.
+      </div>
+
+      <div id="adminPanel" hidden>
+
+        <div class="admin-card">
+          <h3>Membership Applications</h3>
+          <div id="pendingMembersList"></div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Publish Job Circular</h3>
+          <form id="jobForm">
+            <label for="jobTitle">Job Title *</label>
+            <input id="jobTitle" required maxlength="150">
+
+            <label for="jobOrganization">Organization *</label>
+            <input id="jobOrganization" required maxlength="150">
+
+            <label for="jobLocation">Location</label>
+            <input id="jobLocation" maxlength="100">
+
+            <label for="jobDescription">Job Description *</label>
+            <textarea id="jobDescription" required maxlength="3000"></textarea>
+
+            <label for="jobDeadline">Application Deadline</label>
+            <input id="jobDeadline" type="date">
+
+            <label for="jobLink">Application Link</label>
+            <input id="jobLink" type="url" placeholder="https://">
+
+            <button class="form-submit-btn" type="submit">
+              Publish Job
+            </button>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h3>Publish Announcement</h3>
+          <form id="announcementForm">
+            <label for="announcementTitle">Title *</label>
+            <input id="announcementTitle" required maxlength="150">
+
+            <label for="announcementBody">Announcement *</label>
+            <textarea id="announcementBody" required maxlength="3000"></textarea>
+
+            <button class="form-submit-btn" type="submit">
+              Publish Announcement
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
-  <!-- ANY JOB MEMBER REGISTRATION -->
-  <section id="registrationSection" class="registration-section" hidden>
-    <div class="registration-card">
-      <h2>Complete Your Profile</h2>
-      <p>Welcome to ANY JOB! Please complete your professional profile.</p>
-
-      <form id="profileForm">
-
-        <label for="fullName">Full Name</label>
-        <input id="fullName" type="text" required maxlength="100">
-
-        <label for="phone">Mobile Number</label>
-        <input id="phone" type="tel" required maxlength="25">
-
-        <label for="professionalTitle">Professional Title</label>
-        <input id="professionalTitle" type="text" required maxlength="100"
-          placeholder="e.g. Teacher, Engineer, Student">
-
-        <label for="organization">Organization</label>
-        <input id="organization" type="text" maxlength="120"
-          placeholder="Company, institution or organization">
-
-        <label for="location">Location</label>
-        <input id="location" type="text" required maxlength="100"
-          placeholder="City, Country">
-
-        <label for="bio">Short Biography</label>
-        <textarea id="bio" rows="4" maxlength="500"
-          placeholder="Tell us about yourself"></textarea>
-
-        <button type="submit" class="primary-btn">
-          Submit Profile
-        </button>
-
-        <p id="profileMessage" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
+  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <a href="#home">🏠<small>Home</small></a>
     <a href="#members">👥<small>Network</small></a>
@@ -111,9 +289,12 @@
     <a href="#profile">👤<small>Profile</small></a>
   </nav>
 
+  <!-- FIREBASE -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- APPLICATION -->
   <script src="script.js"></script>
 
 </body>
