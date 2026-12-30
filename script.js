@@ -3,7 +3,6 @@
    ANY JOB - Firebase Configuration
 ================================= */
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyA3VbtR7N8D5WnkejLrUJbwavXUi1GYTns",
   authDomain: "any-job-community.firebaseapp.com",
