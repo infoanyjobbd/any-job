@@ -64,6 +64,45 @@
     </section>
   </main>
 
+  <!-- ANY JOB MEMBER REGISTRATION -->
+  <section id="registrationSection" class="registration-section" hidden>
+    <div class="registration-card">
+      <h2>Complete Your Profile</h2>
+      <p>Welcome to ANY JOB! Please complete your professional profile.</p>
+
+      <form id="profileForm">
+
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" required maxlength="100">
+
+        <label for="phone">Mobile Number</label>
+        <input id="phone" type="tel" required maxlength="25">
+
+        <label for="professionalTitle">Professional Title</label>
+        <input id="professionalTitle" type="text" required maxlength="100"
+          placeholder="e.g. Teacher, Engineer, Student">
+
+        <label for="organization">Organization</label>
+        <input id="organization" type="text" maxlength="120"
+          placeholder="Company, institution or organization">
+
+        <label for="location">Location</label>
+        <input id="location" type="text" required maxlength="100"
+          placeholder="City, Country">
+
+        <label for="bio">Short Biography</label>
+        <textarea id="bio" rows="4" maxlength="500"
+          placeholder="Tell us about yourself"></textarea>
+
+        <button type="submit" class="primary-btn">
+          Submit Profile
+        </button>
+
+        <p id="profileMessage" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
   <nav class="bottom-nav">
     <a href="#home">🏠<small>Home</small></a>
     <a href="#members">👥<small>Network</small></a>
