@@ -46,13 +46,14 @@ async function googleLogin() {
 
 auth.getRedirectResult()
   .then((result) => {
-    if (result.user) {
-      alert(
-        "Welcome to ANY JOB, " +
-        (result.user.displayName || "Member")
-      );
-    }
-  })
+if (result.user) {
+  console.log("GOOGLE LOGIN SUCCESS:", result.user.email);
+
+  alert(
+    "Welcome to ANY JOB, " +
+    (result.user.displayName || "Member")
+  );
+}
   .catch((error) => {
     console.error("Redirect error:", error);
     alert("Google Sign-In error: " + error.message);
