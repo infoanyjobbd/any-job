@@ -3,13 +3,15 @@
    ANY JOB - Firebase Configuration
 ================================= */
 
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "YOUR_ACTUAL_API_KEY",
-  authDomain: "YOUR_ACTUAL_AUTH_DOMAIN",
-  projectId: "YOUR_ACTUAL_PROJECT_ID",
-  storageBucket: "YOUR_ACTUAL_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_ACTUAL_SENDER_ID",
-  appId: "YOUR_ACTUAL_APP_ID"
+  apiKey: "AIzaSyA3VbtR7N8D5WnkejLrUJbwavXUi1GYTns",
+  authDomain: "any-job-community.firebaseapp.com",
+  projectId: "any-job-community",
+  storageBucket: "any-job-community.firebasestorage.app",
+  messagingSenderId: "247149710131",
+  appId: "1:247149710131:web:b4b42cf1ba4ced6f548c46",
+  measurementId: "G-5CSKDK2L2X"
 };
 
 /* Initialize Firebase only once */
