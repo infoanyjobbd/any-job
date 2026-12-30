@@ -1,58 +1,82 @@
 
+/* =========================================
+   ANY JOB - COMPLETE RESPONSIVE STYLES
+   Connect. Share. Grow.
+========================================= */
+
+/* GLOBAL RESET */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #f5f7fb;
   color: #172033;
-  padding-bottom: 75px;
+  padding-bottom: 85px;
+  line-height: 1.5;
 }
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+/* =========================================
+   HEADER
+========================================= */
 
 .topbar {
   width: 100%;
-  min-height: 65px;
+  min-height: 70px;
   background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 20px;
+  padding: 12px 22px;
   box-shadow: 0 2px 10px rgba(0,0,0,0.08);
   position: sticky;
   top: 0;
   z-index: 100;
 }
 
-.brand {
+.brand,
+.topbar h2 {
   color: #155eef;
-  font-size: 23px;
+  font-size: 25px;
   font-weight: 800;
   text-decoration: none;
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-}
-
 .login-btn {
-  display: inline-block;
   background: #155eef;
   color: #ffffff;
-  padding: 11px 20px;
-  border-radius: 9px;
+  padding: 12px 22px;
+  border-radius: 10px;
   font-size: 15px;
   font-weight: 700;
-  min-height: 42px;
+  min-height: 44px;
 }
+
+/* =========================================
+   HERO SECTION
+========================================= */
 
 .hero {
   background: linear-gradient(135deg, #155eef, #063aab);
-  color: white;
+  color: #ffffff;
   padding: 75px 25px;
   min-height: 480px;
   display: flex;
@@ -77,7 +101,7 @@ button {
 }
 
 .hero h1 {
-  font-size: clamp(42px, 9vw, 68px);
+  font-size: clamp(38px, 9vw, 68px);
   line-height: 1.08;
   margin-bottom: 20px;
 }
@@ -89,6 +113,10 @@ button {
   margin-bottom: 28px;
   color: #e5edff;
 }
+
+/* =========================================
+   BUTTONS
+========================================= */
 
 .primary-btn,
 .secondary-btn {
@@ -111,6 +139,14 @@ button {
   color: #ffffff;
   border: 2px solid #ffffff;
 }
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* =========================================
+   FEATURES
+========================================= */
 
 .features {
   padding: 45px 20px;
@@ -149,12 +185,130 @@ button {
   font-size: 13px;
 }
 
+/* =========================================
+   MEMBER REGISTRATION SECTION
+========================================= */
+
+#registrationSection {
+  display: block;
+  width: 100%;
+  padding: 40px 16px 100px;
+  box-sizing: border-box;
+}
+
+#registrationSection[hidden] {
+  display: none !important;
+}
+
+.registration-card {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.registration-card h2 {
+  color: #155eef;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.registration-card p {
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   PROFILE FORM
+========================================= */
+
+#profileForm {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100%;
+  gap: 9px;
+}
+
+#profileForm label {
+  display: block !important;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  color: #263449;
+  margin-top: 10px;
+}
+
+#profileForm input,
+#profileForm textarea {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #ffffff;
+  color: #172033;
+  outline: none;
+}
+
+#profileForm input {
+  min-height: 48px;
+}
+
+#profileForm textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+#profileForm input:focus,
+#profileForm textarea:focus {
+  border-color: #155eef;
+  box-shadow: 0 0 0 3px rgba(21,94,239,0.12);
+}
+
+#profileForm button {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 18px;
+  padding: 14px;
+  background: #155eef;
+  color: #ffffff;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#profileForm button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#profileMessage {
+  width: 100%;
+  margin-top: 12px;
+  color: #155eef;
+  font-size: 14px;
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
 .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 65px;
+  height: 68px;
   background: #ffffff;
   display: flex;
   justify-content: space-around;
@@ -177,126 +331,86 @@ button {
   font-size: 10px;
 }
 
-@media (max-width: 480px) {
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
   .hero {
-    padding: 55px 22px;
-    min-height: 440px;
+    padding: 60px 22px;
+    min-height: 420px;
+  }
+
+  .features {
+    padding: 35px 15px;
+  }
+
+  .registration-card {
+    padding: 25px;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .topbar {
+    min-height: 62px;
+    padding: 10px 14px;
+  }
+
+  .brand,
+  .topbar h2 {
+    font-size: 21px;
+  }
+
+  .login-btn {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
+
+  .hero {
+    padding: 55px 20px;
+    min-height: 420px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
   }
 
   .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
   .feature-card {
     padding: 20px 8px;
   }
-}
 
-/* =====================================
-   ANY JOB - MEMBER PROFILE FORM
-===================================== */
+  #registrationSection {
+    padding: 25px 12px 100px;
+  }
 
-.registration-section {
-  display: block;
-  width: 100%;
-  padding: 35px 16px 100px;
-  box-sizing: border-box;
-}
-
-.registration-section[hidden] {
-  display: none !important;
-}
-
-.registration-card {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 28px;
-  box-sizing: border-box;
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 5px 25px rgba(0,0,0,0.08);
-}
-
-.registration-card h2 {
-  color: #1760d6;
-  margin: 0 0 10px;
-  font-size: 25px;
-}
-
-.registration-card p {
-  color: #667085;
-  line-height: 1.5;
-  margin-bottom: 22px;
-}
-
-#profileForm {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-#profileForm label {
-  display: block;
-  font-weight: 600;
-  color: #263449;
-  margin-top: 8px;
-}
-
-#profileForm input,
-#profileForm textarea {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  box-sizing: border-box;
-  border: 1px solid #d0d5dd;
-  border-radius: 8px;
-  font-size: 16px;
-  background: #ffffff;
-  color: #222222;
-}
-
-#profileForm input:focus,
-#profileForm textarea:focus {
-  outline: none;
-  border-color: #1760d6;
-  box-shadow: 0 0 0 3px rgba(23,96,214,0.12);
-}
-
-#profileForm textarea {
-  resize: vertical;
-  min-height: 110px;
-}
-
-#profileForm button {
-  width: 100%;
-  margin-top: 15px;
-  padding: 15px;
-  border: none;
-  border-radius: 9px;
-  background: #1760d6;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-#profileForm button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-#profileMessage {
-  font-size: 14px;
-  margin-top: 12px;
-}
-
-@media (max-width: 600px) {
   .registration-card {
-    padding: 20px;
+    padding: 20px 16px;
+    border-radius: 12px;
   }
 
   .registration-card h2 {
     font-size: 22px;
   }
+
+  #profileForm input,
+  #profileForm textarea {
+    font-size: 16px;
+  }
+
+  .bottom-nav {
+    height: 65px;
+  }
+
 }
