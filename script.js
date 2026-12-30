@@ -1,9 +1,8 @@
 
 /* =========================================
-   ANY JOB - Firebase Authentication
+   ANY JOB - Firebase Configuration
 ========================================= */
 
-/* 1. Firebase configuration */
 const firebaseConfig = {
   apiKey: "PASTE_YOUR_EXISTING_API_KEY",
   authDomain: "any-job-community.firebaseapp.com",
@@ -14,7 +13,10 @@ const firebaseConfig = {
   measurementId: "G-5CSKDK2L2X"
 };
 
-/* 2. Initialize Firebase */
+/* =========================================
+   1. Initialize Firebase
+========================================= */
+
 if (!firebase.apps.length) {
   firebase.initializeApp(firebaseConfig);
 }
@@ -24,45 +26,31 @@ const db = firebase.firestore();
 
 console.log("ANY JOB Firebase initialized successfully!");
 
-/* 3. Google sign-in provider */
+/* =========================================
+   2. Google Authentication Provider
+========================================= */
+
 const googleProvider = new firebase.auth.GoogleAuthProvider();
 
 googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
-/* 4. Google login function */
+/* =========================================
+   3. Google Popup Login
+========================================= */
+
 async function googleLogin() {
   try {
-    console.log("ANY JOB: Starting Google Sign-In...");
+    console.log("ANY JOB: Starting Google popup login...");
 
-    // Save login state before redirecting
     await auth.setPersistence(
       firebase.auth.Auth.Persistence.LOCAL
     );
 
-    // Start Google sign-in
-    await auth.signInWithRedirect(googleProvider);
+    const result = await auth.signInWithPopup(googleProvider);
 
-  } catch (error) {
-    console.error(
-      "ANY JOB LOGIN ERROR:",
-      error.code,
-      error.message
-    );
-
-    alert("Login failed: " + error.message);
-  }
-}
-
-/* 5. Check Google redirect result */
-auth.getRedirectResult()
-  .then((result) => {
-
-    console.log("ANY JOB: Redirect result received.");
-
-    if (result && result.user) {
-
+    if (result.user) {
       console.log(
         "ANY JOB: Google login successful:",
         result.user.email
@@ -72,142 +60,122 @@ auth.getRedirectResult()
         "Welcome to ANY JOB, " +
         (result.user.displayName || "Member")
       );
-
-    } else {
-
-      console.log(
-        "ANY JOB: No user returned from Google redirect."
-      );
-
     }
 
-  })
-  .catch((error) => {
-
+  } catch (error) {
     console.error(
-      "ANY JOB REDIRECT ERROR:",
+      "ANY JOB LOGIN ERROR:",
       error.code,
       error.message
     );
 
-    alert(
-      "Google Sign-In error: " + error.message
-    );
+    if (error.code === "auth/popup-closed-by-user") {
+      alert("Google login was cancelled. Please try again.");
+    } else if (error.code === "auth/popup-blocked") {
+      alert("Your browser blocked the Google login popup. Allow popups and try again.");
+    } else {
+      alert("Login failed: " + error.message);
+    }
+  }
+}
 
-  });
+/* =========================================
+   4. Logout Function
+========================================= */
 
-/* 6. Update website when login state changes */
+async function logout() {
+  try {
+    await auth.signOut();
+    alert("You have signed out of ANY JOB.");
+  } catch (error) {
+    console.error("Logout error:", error);
+    alert("Logout failed: " + error.message);
+  }
+}
+
+/* =========================================
+   5. Update Login Interface
+========================================= */
+
 auth.onAuthStateChanged(
   (user) => {
 
-    const loginBtn =
-      document.getElementById("loginBtn");
-
-    const joinBtn =
-      document.getElementById("joinBtn");
+    const loginBtn = document.getElementById("loginBtn");
+    const joinBtn = document.getElementById("joinBtn");
 
     if (user) {
 
       console.log(
-        "ANY JOB: Signed in successfully:",
+        "ANY JOB: Signed in as:",
         user.email
       );
 
       if (loginBtn) {
-        loginBtn.textContent = "My Account";
+        loginBtn.textContent = "Sign Out";
+
+        loginBtn.onclick = logout;
       }
 
       if (joinBtn) {
         joinBtn.textContent =
           "Welcome, " +
           (user.displayName || "Member");
+
+        joinBtn.onclick = () => {
+          alert(
+            "Welcome to your ANY JOB account, " +
+            (user.displayName || "Member")
+          );
+        };
       }
 
     } else {
 
-      console.log(
-        "ANY JOB: No user signed in"
-      );
+      console.log("ANY JOB: No user signed in");
 
       if (loginBtn) {
         loginBtn.textContent = "Sign In";
+        loginBtn.onclick = googleLogin;
       }
 
       if (joinBtn) {
-        joinBtn.textContent =
-          "Create Your Profile";
+        joinBtn.textContent = "Create Your Profile";
+        joinBtn.onclick = googleLogin;
       }
 
     }
-
   },
   (error) => {
-
     console.error(
       "ANY JOB AUTH STATE ERROR:",
       error.code,
       error.message
     );
-
   }
 );
 
-/* 7. Connect website buttons */
-function connectButtons() {
+/* =========================================
+   6. Explore Opportunities
+========================================= */
 
-  const loginBtn =
-    document.getElementById("loginBtn");
+document.addEventListener("DOMContentLoaded", () => {
 
-  const joinBtn =
-    document.getElementById("joinBtn");
-
-  const exploreBtn =
-    document.getElementById("exploreBtn");
-
-  if (loginBtn) {
-    loginBtn.addEventListener(
-      "click",
-      googleLogin
-    );
-  }
-
-  if (joinBtn) {
-    joinBtn.addEventListener(
-      "click",
-      googleLogin
-    );
-  }
+  const exploreBtn = document.getElementById("exploreBtn");
 
   if (exploreBtn) {
-    exploreBtn.addEventListener(
-      "click",
-      () => {
+    exploreBtn.addEventListener("click", () => {
 
-        const features =
-          document.querySelector(".features");
+      const features = document.querySelector(".features");
 
-        if (features) {
-          features.scrollIntoView({
-            behavior: "smooth"
-          });
-        }
-
+      if (features) {
+        features.scrollIntoView({
+          behavior: "smooth"
+        });
       }
-    );
+
+    });
   }
 
-}
+});
 
-/* 8. Initialize buttons */
-if (document.readyState === "loading") {
-
-  document.addEventListener(
-    "DOMContentLoaded",
-    connectButtons
-  );
-
-} else {
-
-  connectButtons();
-
-}
+console.log("ANY JOB authentication system ready!");
