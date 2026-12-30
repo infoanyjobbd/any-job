@@ -4,7 +4,7 @@
 ========================================= */
 
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_EXISTING_API_KEY",
+  apiKey: "AIzaSyA3VbtR7N8D5WnkejLrUJbwavXUi1GYTns",
   authDomain: "any-job-community.firebaseapp.com",
   projectId: "any-job-community",
   storageBucket: "any-job-community.firebasestorage.app",
