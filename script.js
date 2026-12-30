@@ -13,9 +13,7 @@ const firebaseConfig = {
   measurementId: "G-5CSKDK2L2X"
 };
 
-/* =========================================
-   1. Initialize Firebase
-========================================= */
+/* Initialize Firebase */
 
 if (!firebase.apps.length) {
   firebase.initializeApp(firebaseConfig);
@@ -27,7 +25,7 @@ const db = firebase.firestore();
 console.log("ANY JOB Firebase initialized successfully!");
 
 /* =========================================
-   2. Google Authentication Provider
+   GOOGLE AUTHENTICATION
 ========================================= */
 
 const googleProvider = new firebase.auth.GoogleAuthProvider();
@@ -36,57 +34,25 @@ googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
-/* =========================================
-   3. Google Popup Login
-========================================= */
-
 async function googleLogin() {
   try {
-    console.log("ANY JOB: Starting Google popup login...");
-
     await auth.setPersistence(
       firebase.auth.Auth.Persistence.LOCAL
     );
 
-    const result = await auth.signInWithPopup(googleProvider);
-
-    if (result.user) {
-      console.log(
-        "ANY JOB: Google login successful:",
-        result.user.email
-      );
-
-      alert(
-        "Welcome to ANY JOB, " +
-        (result.user.displayName || "Member")
-      );
-    }
+    await auth.signInWithPopup(googleProvider);
 
   } catch (error) {
-    console.error(
-      "ANY JOB LOGIN ERROR:",
-      error.code,
-      error.message
-    );
-
-    if (error.code === "auth/popup-closed-by-user") {
-      alert("Google login was cancelled. Please try again.");
-    } else if (error.code === "auth/popup-blocked") {
-      alert("Your browser blocked the Google login popup. Allow popups and try again.");
-    } else {
-      alert("Login failed: " + error.message);
-    }
+    console.error("Google login error:", error);
+    alert("Login failed: " + error.message);
   }
 }
-
-/* =========================================
-   4. Logout Function
-========================================= */
 
 async function logout() {
   try {
     await auth.signOut();
-    alert("You have signed out of ANY JOB.");
+    document.getElementById("registrationSection").hidden = true;
+    alert("You have signed out.");
   } catch (error) {
     console.error("Logout error:", error);
     alert("Logout failed: " + error.message);
@@ -94,88 +60,224 @@ async function logout() {
 }
 
 /* =========================================
-   5. Update Login Interface
+   MEMBER PROFILE CHECK
 ========================================= */
 
-auth.onAuthStateChanged(
-  (user) => {
+async function checkMemberProfile(user) {
+  const registrationSection =
+    document.getElementById("registrationSection");
 
-    const loginBtn = document.getElementById("loginBtn");
-    const joinBtn = document.getElementById("joinBtn");
+  if (!registrationSection) return;
 
-    if (user) {
+  try {
+    const memberRef = db.collection("members").doc(user.uid);
+    const memberDoc = await memberRef.get();
 
-      console.log(
-        "ANY JOB: Signed in as:",
-        user.email
-      );
+    if (!memberDoc.exists) {
 
-      if (loginBtn) {
-        loginBtn.textContent = "Sign Out";
+      // New member: show registration form
+      registrationSection.hidden = false;
 
-        loginBtn.onclick = logout;
-      }
+      document.getElementById("fullName").value =
+        user.displayName || "";
 
-      if (joinBtn) {
-        joinBtn.textContent =
-          "Welcome, " +
-          (user.displayName || "Member");
+      document.getElementById("profileMessage").textContent =
+        "Please complete your professional profile.";
 
-        joinBtn.onclick = () => {
-          alert(
-            "Welcome to your ANY JOB account, " +
-            (user.displayName || "Member")
-          );
-        };
-      }
+      registrationSection.scrollIntoView({
+        behavior: "smooth"
+      });
 
     } else {
 
-      console.log("ANY JOB: No user signed in");
+      // Existing member: check approval status
+      registrationSection.hidden = true;
 
-      if (loginBtn) {
-        loginBtn.textContent = "Sign In";
-        loginBtn.onclick = googleLogin;
-      }
+      const member = memberDoc.data();
 
-      if (joinBtn) {
-        joinBtn.textContent = "Create Your Profile";
-        joinBtn.onclick = googleLogin;
+      if (member.status === "pending") {
+        alert("Your ANY JOB membership is awaiting admin approval.");
+      } else if (member.status === "approved") {
+        alert("Welcome back to ANY JOB!");
+      } else {
+        alert("Your membership status needs administrator review.");
       }
 
     }
-  },
-  (error) => {
-    console.error(
-      "ANY JOB AUTH STATE ERROR:",
-      error.code,
-      error.message
-    );
+
+  } catch (error) {
+    console.error("Profile check error:", error);
+    alert("Could not check your profile. Please try again.");
   }
-);
+}
 
 /* =========================================
-   6. Explore Opportunities
+   SAVE MEMBER REGISTRATION
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
+async function submitProfile(event) {
+  event.preventDefault();
+
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Please sign in with Google first.");
+    return;
+  }
+
+  const submitButton =
+    document.querySelector("#profileForm button[type='submit']");
+
+  const message =
+    document.getElementById("profileMessage");
+
+  const profile = {
+    uid: user.uid,
+    fullName: document.getElementById("fullName").value.trim(),
+    email: user.email || "",
+    phone: document.getElementById("phone").value.trim(),
+    professionalTitle:
+      document.getElementById("professionalTitle").value.trim(),
+    organization:
+      document.getElementById("organization").value.trim(),
+    location:
+      document.getElementById("location").value.trim(),
+    bio: document.getElementById("bio").value.trim(),
+
+    role: "member",
+    status: "pending",
+
+    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  if (
+    !profile.fullName ||
+    !profile.phone ||
+    !profile.professionalTitle ||
+    !profile.location
+  ) {
+    message.textContent = "Please complete all required fields.";
+    return;
+  }
+
+  try {
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    const memberRef = db.collection("members").doc(user.uid);
+
+    const existingProfile = await memberRef.get();
+
+    if (existingProfile.exists) {
+      message.textContent = "Your profile has already been submitted.";
+      return;
+    }
+
+    await memberRef.set(profile);
+
+    message.textContent =
+      "Your profile has been submitted successfully!";
+
+    document.getElementById("registrationSection").hidden = true;
+
+    alert(
+      "Welcome to ANY JOB!\n\n" +
+      "Your profile has been submitted and is awaiting admin approval."
+    );
+
+    console.log("ANY JOB: Member profile submitted.");
+
+  } catch (error) {
+    console.error("Profile submission error:", error);
+
+    message.textContent =
+      "Submission failed: " + error.message;
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Profile";
+  }
+}
+
+/* =========================================
+   UPDATE LOGIN BUTTON
+========================================= */
+
+auth.onAuthStateChanged(async (user) => {
+
+  const loginBtn = document.getElementById("loginBtn");
+  const joinBtn = document.getElementById("joinBtn");
+
+  if (user) {
+
+    console.log("ANY JOB: Signed in as", user.email);
+
+    if (loginBtn) {
+      loginBtn.textContent = "Sign Out";
+      loginBtn.onclick = logout;
+    }
+
+    if (joinBtn) {
+      joinBtn.textContent =
+        "Welcome, " + (user.displayName || "Member");
+    }
+
+    await checkMemberProfile(user);
+
+  } else {
+
+    console.log("ANY JOB: No user signed in");
+
+    if (loginBtn) {
+      loginBtn.textContent = "Sign In";
+      loginBtn.onclick = googleLogin;
+    }
+
+    if (joinBtn) {
+      joinBtn.textContent = "Create Your Profile";
+      joinBtn.onclick = googleLogin;
+    }
+
+    const registrationSection =
+      document.getElementById("registrationSection");
+
+    if (registrationSection) {
+      registrationSection.hidden = true;
+    }
+
+  }
+
+});
+
+/* =========================================
+   CONNECT FORM AND EXPLORE BUTTON
+========================================= */
+
+function initializePage() {
+
+  const profileForm = document.getElementById("profileForm");
+
+  if (profileForm) {
+    profileForm.addEventListener("submit", submitProfile);
+  }
 
   const exploreBtn = document.getElementById("exploreBtn");
 
   if (exploreBtn) {
     exploreBtn.addEventListener("click", () => {
-
-      const features = document.querySelector(".features");
-
-      if (features) {
-        features.scrollIntoView({
-          behavior: "smooth"
-        });
-      }
-
+      document.querySelector(".features").scrollIntoView({
+        behavior: "smooth"
+      });
     });
   }
 
-});
+}
 
-console.log("ANY JOB authentication system ready!");
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializePage);
+} else {
+  initializePage();
+}
+
+console.log("ANY JOB member registration system ready!");
