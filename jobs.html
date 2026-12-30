@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c69">
+  <title>Jobs | ANY JOB</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: #f3f6fa;
+      padding-bottom: 70px;
+    }
+
+    .page-nav {
+      background: white;
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .page-nav a {
+      margin: 5px 10px;
+      color: #123c69;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .page-container {
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 16px;
+    }
+
+    .page-container h1 {
+      color: #123c69;
+    }
+
+    .job-card {
+      background: white;
+      padding: 22px;
+      border-radius: 14px;
+      margin-top: 18px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.06);
+    }
+
+    .job-card h3 {
+      color: #123c69;
+      margin-top: 0;
+    }
+
+    .job-card p {
+      line-height: 1.6;
+      color: #596579;
+    }
+
+    .apply-link {
+      display: inline-block;
+      background: #123c69;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    #accessMessage, #jobsMessage {
+      background: white;
+      padding: 18px;
+      border-radius: 10px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="page-nav">
+    <a href="index.html">Home</a>
+    <a href="members.html">Members</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="profile.html">My Profile</a>
+  </nav>
+
+  <main class="page-container">
+    <h1>Job Opportunities</h1>
+    <p>Explore professional opportunities shared with ANY JOB members.</p>
+
+    <div id="accessMessage">Checking membership access...</div>
+    <p id="jobsMessage"></p>
+    <div id="jobsList"></div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="jobs.js"></script>
+
+</body>
+</html>
