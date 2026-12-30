@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c69">
+  <title>Timeline | ANY JOB</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: #f3f6fa;
+      padding-bottom: 85px;
+    }
+
+    .timeline-wrapper {
+      max-width: 760px;
+      margin: 30px auto;
+      padding: 16px;
+    }
+
+    .timeline-heading {
+      margin-bottom: 22px;
+    }
+
+    .timeline-heading h1 {
+      color: #123c69;
+      margin-bottom: 8px;
+    }
+
+    .post-composer, .post-card {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.06);
+    }
+
+    #postContent {
+      width: 100%;
+      min-height: 110px;
+      padding: 14px;
+      border: 1px solid #d5dce5;
+      border-radius: 10px;
+      resize: vertical;
+      font: inherit;
+      box-sizing: border-box;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .post-author {
+      font-weight: bold;
+      color: #123c69;
+    }
+
+    .post-date {
+      color: #778397;
+      font-size: 12px;
+    }
+
+    .post-content {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+      margin: 16px 0;
+    }
+
+    .post-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .post-buttons button {
+      cursor: pointer;
+      border: 0;
+      background: #edf3fa;
+      padding: 8px 14px;
+      border-radius: 7px;
+    }
+
+    .post-buttons .delete-post {
+      color: #b42318;
+    }
+
+    .page-nav {
+      background: white;
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #e5eaf0;
+    }
+
+    .page-nav a {
+      display: inline-block;
+      margin: 5px 10px;
+      color: #123c69;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    #timelineMessage {
+      color: #596579;
+      margin: 12px 0;
+    }
+
+    @media(max-width: 600px) {
+      .timeline-wrapper {
+        margin: 15px auto;
+        padding: 12px;
+      }
+
+      .post-composer, .post-card {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="page-nav">
+    <a href="index.html">Home</a>
+    <a href="members.html">Members</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="profile.html">My Profile</a>
+  </nav>
+
+  <main class="timeline-wrapper">
+
+    <header class="timeline-heading">
+      <h1>Community Timeline</h1>
+      <p>Connect. Share. Grow.</p>
+    </header>
+
+    <section id="accessMessage" class="post-composer">
+      Checking your membership access...
+    </section>
+
+    <section id="composer" class="post-composer" hidden>
+      <h3>Share something with the community</h3>
+
+      <textarea
+        id="postContent"
+        maxlength="3000"
+        placeholder="What would you like to share?"
+      ></textarea>
+
+      <div class="post-actions">
+        <small id="characterCount">0 / 3000</small>
+        <button id="publishPost" class="action-btn">
+          Publish Post
+        </button>
+      </div>
+
+      <p id="composerMessage" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Latest Posts</h2>
+      <p id="timelineMessage">Loading timeline...</p>
+      <div id="postsList"></div>
+    </section>
+
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="timeline.js"></script>
+
+</body>
+</html>
