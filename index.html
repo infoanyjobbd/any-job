@@ -5,34 +5,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#155eef">
+  <meta name="description" content="ANY JOB - Connect. Share. Grow.">
   <title>ANY JOB - Connect. Share. Grow.</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <header class="topbar">
-    <h2>ANY JOB</h2>
-    <button class="login-btn" id="loginBtn">Sign In</button>
+    <a class="brand" href="#home">ANY JOB</a>
+    <button class="login-btn" id="loginBtn" type="button">Sign In</button>
   </header>
 
-  <main>
+  <main id="home">
     <section class="hero">
       <div class="hero-content">
         <span class="tag">YOUR PROFESSIONAL COMMUNITY</span>
         <h1>Connect.<br>Share.<br>Grow.</h1>
         <p>Discover opportunities, connect with professionals and grow together.</p>
-        <button class="primary-btn" id="joinBtn">Create Your Profile</button>
-        <button class="secondary-btn" id="exploreBtn">Explore Opportunities</button>
+
+        <button class="primary-btn" id="joinBtn" type="button">
+          Create Your Profile
+        </button>
+
+        <button class="secondary-btn" id="exploreBtn" type="button">
+          Explore Opportunities
+        </button>
       </div>
     </section>
 
     <section class="features">
       <h2>Explore ANY JOB</h2>
+
       <div class="feature-grid">
-        <div class="feature-card">👥<h3>Members</h3><p>Build connections</p></div>
-        <div class="feature-card">💼<h3>Job Circulars</h3><p>Find opportunities</p></div>
-        <div class="feature-card">✉️<h3>Email Members</h3><p>Stay connected</p></div>
-        <div class="feature-card">📢<h3>Announcements</h3><p>Get updates</p></div>
+        <div class="feature-card">
+          👥
+          <h3>Members</h3>
+          <p>Build connections</p>
+        </div>
+
+        <div class="feature-card">
+          💼
+          <h3>Job Circulars</h3>
+          <p>Find opportunities</p>
+        </div>
+
+        <div class="feature-card">
+          ✉️
+          <h3>Email Members</h3>
+          <p>Stay connected</p>
+        </div>
+
+        <div class="feature-card">
+          📢
+          <h3>Announcements</h3>
+          <p>Get updates</p>
+        </div>
       </div>
     </section>
   </main>
@@ -46,11 +73,9 @@
   </nav>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="script.js"></script>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-<script src="script.js"></script>
 </body>
 </html>
