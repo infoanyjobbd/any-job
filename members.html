@@ -1,112 +1,15 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123c69">
-  <title>Members | ANY JOB</title>
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    body {
-      background: #f3f6fa;
-      padding-bottom: 70px;
-    }
-
-    .page-nav {
-      background: white;
-      padding: 15px;
-      text-align: center;
-      border-bottom: 1px solid #ddd;
-    }
-
-    .page-nav a {
-      margin: 5px 10px;
-      color: #123c69;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .page-container {
-      max-width: 1000px;
-      margin: 35px auto;
-      padding: 16px;
-    }
-
-    .page-container h1 {
-      color: #123c69;
-    }
-
-    #membersList {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      margin-top: 22px;
-    }
-
-    .member-card {
-      background: white;
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 3px 15px rgba(0,0,0,.06);
-    }
-
-    .member-avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: #123c69;
-      color: white;
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-
-    .member-card h3 {
-      color: #123c69;
-      margin: 8px 0;
-    }
-
-    .member-card p {
-      color: #596579;
-      margin: 7px 0;
-    }
-
-    #accessMessage, #membersMessage {
-      background: white;
-      padding: 18px;
-      border-radius: 10px;
-      margin-top: 18px;
-    }
-  </style>
-</head>
-
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14213d"><title>Members | ANY JOB</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-
-  <nav class="page-nav">
-    <a href="index.html">Home</a>
-    <a href="members.html">Members</a>
-    <a href="jobs.html">Jobs</a>
-    <a href="timeline.html">Timeline</a>
-    <a href="profile.html">My Profile</a>
-  </nav>
-
-  <main class="page-container">
-    <h1>Professional Members</h1>
-    <p>Discover professionals and grow your network.</p>
-
-    <div id="accessMessage">Checking membership access...</div>
-    <p id="membersMessage"></p>
-    <div id="membersList"></div>
-  </main>
-
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-  <script src="members.js"></script>
-
-</body>
-</html>
+<header class="topbar"><div class="topbar-inner">
+<a class="logo" href="index.html"><span class="logo-mark">AJ</span><span>ANY JOB<small>Connect. Share. Grow.</small></span></a>
+<nav class="nav">
+<a href="index.html" data-page="index">Home</a><a href="timeline.html" data-page="timeline">Timeline</a><a href="members.html" data-page="members">Members</a><a href="jobs.html" data-page="jobs">Jobs</a><a href="updates.html" data-page="updates">Updates</a><a href="profile.html" data-page="profile">My Profile</a>
+</nav><div class="row"><span id="userLabel" class="small muted"></span><button id="authButton" class="btn primary">Sign in</button></div>
+</div></header>
+<nav class="mobile-nav"><a href="index.html" data-page="index"><i>⌂</i>Home</a><a href="timeline.html" data-page="timeline"><i>▤</i>Feed</a><a href="members.html" data-page="members"><i>♙</i>Members</a><a href="jobs.html" data-page="jobs"><i>▣</i>Jobs</a><a href="profile.html" data-page="profile"><i>☺</i>Profile</a></nav>
+<main class="container">
+<h1 class="page-title">Professional Members</h1><p class="subheading">Discover and connect with approved ANY JOB members.</p>
+<p id="membersMessage" class="message">Checking membership...</p><div id="membersList" class="grid-cards"></div>
+</main><footer class="footer">© 2026 ANY JOB · Connect. Share. Grow.</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script><script src="common.js"></script><script src="members.js"></script></body></html>

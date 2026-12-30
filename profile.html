@@ -1,219 +1,29 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123c69">
-  <title>My Profile | ANY JOB</title>
-  <link rel="stylesheet" href="styles.css">
-
-  <style>
-    body {
-      background: #f3f6fa;
-      padding-bottom: 70px;
-    }
-
-    .page-nav {
-      background: white;
-      padding: 15px;
-      text-align: center;
-      border-bottom: 1px solid #ddd;
-    }
-
-    .page-nav a {
-      margin: 5px 10px;
-      color: #123c69;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .profile-container {
-      max-width: 700px;
-      margin: 35px auto;
-      padding: 16px;
-    }
-
-    .profile-card, .profile-form-card {
-      background: white;
-      padding: 25px;
-      border-radius: 14px;
-      box-shadow: 0 3px 15px rgba(0,0,0,.06);
-      margin-top: 20px;
-    }
-
-    .profile-avatar {
-      width: 85px;
-      height: 85px;
-      border-radius: 50%;
-      background: #123c69;
-      color: white;
-      display: grid;
-      place-items: center;
-      font-size: 34px;
-      font-weight: bold;
-      margin-bottom: 18px;
-    }
-
-    .profile-card h1 {
-      color: #123c69;
-    }
-
-    .profile-detail {
-      padding: 12px 0;
-      border-bottom: 1px solid #edf0f4;
-      overflow-wrap: anywhere;
-    }
-
-    .profile-detail strong {
-      display: block;
-      color: #123c69;
-      margin-bottom: 5px;
-    }
-
-    .profile-form-card label {
-      display: block;
-      margin-top: 14px;
-      font-weight: 600;
-    }
-
-    .profile-form-card input,
-    .profile-form-card textarea {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      margin-top: 7px;
-      border: 1px solid #d5dce5;
-      border-radius: 8px;
-      box-sizing: border-box;
-      font: inherit;
-    }
-
-    .profile-form-card textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .profile-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 20px;
-    }
-
-    .profile-actions button {
-      cursor: pointer;
-    }
-
-    #profileMessage, #accessMessage {
-      margin-top: 15px;
-      color: #596579;
-    }
-  </style>
-</head>
-
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14213d"><title>My Profile | ANY JOB</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-
-  <nav class="page-nav">
-    <a href="index.html">Home</a>
-    <a href="members.html">Members</a>
-    <a href="jobs.html">Jobs</a>
-    <a href="timeline.html">Timeline</a>
-    <a href="profile.html">My Profile</a>
-  </nav>
-
-  <main class="profile-container">
-
-    <h1>My Professional Profile</h1>
-    <p>Manage your professional identity on ANY JOB.</p>
-
-    <div id="accessMessage">Checking your account...</div>
-
-    <section id="profileDisplay" class="profile-card" hidden>
-      <div id="profileAvatar" class="profile-avatar">A</div>
-
-      <h1 id="displayName"></h1>
-      <h3 id="displayTitle"></h3>
-
-      <div class="profile-detail">
-        <strong>Organization</strong>
-        <span id="displayOrganization"></span>
-      </div>
-
-      <div class="profile-detail">
-        <strong>Location</strong>
-        <span id="displayLocation"></span>
-      </div>
-
-      <div class="profile-detail">
-        <strong>Email</strong>
-        <span id="displayEmail"></span>
-      </div>
-
-      <div class="profile-detail">
-        <strong>Phone</strong>
-        <span id="displayPhone"></span>
-      </div>
-
-      <div class="profile-detail">
-        <strong>About Me</strong>
-        <span id="displayBio"></span>
-      </div>
-
-      <div class="profile-detail">
-        <strong>Membership Status</strong>
-        <span id="displayStatus"></span>
-      </div>
-
-      <button id="editProfileBtn" class="action-btn">
-        Edit Profile
-      </button>
-    </section>
-
-    <section id="registrationSection" class="profile-form-card" hidden>
-      <h2 id="profileFormHeading">Complete Your Profile</h2>
-
-      <form id="profileForm">
-
-        <label for="fullName">Full Name *</label>
-        <input id="fullName" required maxlength="100">
-
-        <label for="phone">Phone Number *</label>
-        <input id="phone" type="tel" required maxlength="30">
-
-        <label for="professionalTitle">Professional Title *</label>
-        <input id="professionalTitle" required maxlength="100">
-
-        <label for="organization">Organization</label>
-        <input id="organization" maxlength="150">
-
-        <label for="location">Location *</label>
-        <input id="location" required maxlength="150">
-
-        <label for="bio">About Me</label>
-        <textarea id="bio" maxlength="1000"></textarea>
-
-        <div class="profile-actions">
-          <button id="saveProfileBtn" type="submit" class="action-btn">
-            Save Profile
-          </button>
-
-          <button id="cancelProfileBtn" type="button">
-            Cancel
-          </button>
-        </div>
-
-        <p id="profileMessage" role="status"></p>
-      </form>
-    </section>
-
-  </main>
-
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-  <script src="profile.js"></script>
-
-</body>
-</html>
+<header class="topbar"><div class="topbar-inner">
+<a class="logo" href="index.html"><span class="logo-mark">AJ</span><span>ANY JOB<small>Connect. Share. Grow.</small></span></a>
+<nav class="nav">
+<a href="index.html" data-page="index">Home</a><a href="timeline.html" data-page="timeline">Timeline</a><a href="members.html" data-page="members">Members</a><a href="jobs.html" data-page="jobs">Jobs</a><a href="updates.html" data-page="updates">Updates</a><a href="profile.html" data-page="profile">My Profile</a>
+</nav><div class="row"><span id="userLabel" class="small muted"></span><button id="authButton" class="btn primary">Sign in</button></div>
+</div></header>
+<nav class="mobile-nav"><a href="index.html" data-page="index"><i>⌂</i>Home</a><a href="timeline.html" data-page="timeline"><i>▤</i>Feed</a><a href="members.html" data-page="members"><i>♙</i>Members</a><a href="jobs.html" data-page="jobs"><i>▣</i>Jobs</a><a href="profile.html" data-page="profile"><i>☺</i>Profile</a></nav>
+<main class="container">
+<h1 class="page-title">My Profile</h1><p class="subheading">Your professional identity in the ANY JOB community.</p>
+<p id="accessMessage" class="message">Checking sign-in...</p>
+<section id="profileDisplay" hidden>
+<div class="cover"></div><div class="profile-head"><div id="profileAvatar" class="avatar large">A</div><div class="row"><div><h2 id="displayName">Member</h2><div id="displayTitle" class="muted"></div><div id="displayOrganization" class="small muted"></div></div><button id="editProfileBtn" class="btn primary">Edit profile</button></div><p><span id="displayStatus" class="badge pending">PENDING</span></p></div>
+<section class="card"><h3>About and contact</h3><div class="profile-grid">
+<div class="detail"><b>Email</b><span id="displayEmail"></span></div><div class="detail"><b>Phone</b><span id="displayPhone"></span></div><div class="detail"><b>Location</b><span id="displayLocation"></span></div><div class="detail"><b>Organization</b><span id="displayOrganization2"></span></div></div><h3 style="margin-top:18px">Professional summary</h3><p id="displayBio" class="muted"></p></section>
+</section>
+<section id="registrationSection" class="card" hidden><h2 id="profileFormHeading">Complete your profile</h2><form id="profileForm">
+<div class="field"><label for="fullName">Full name *</label><input class="control" id="fullName" required maxlength="100"></div>
+<div class="field"><label for="phone">Phone *</label><input class="control" id="phone" required maxlength="40"></div>
+<div class="field"><label for="professionalTitle">Professional title *</label><input class="control" id="professionalTitle" required maxlength="100" placeholder="e.g. Software Engineer"></div>
+<div class="field"><label for="organization">Organization</label><input class="control" id="organization" maxlength="120"></div>
+<div class="field"><label for="location">Location *</label><input class="control" id="location" required maxlength="120" placeholder="City, Country"></div>
+<div class="field"><label for="bio">About you</label><textarea class="control" id="bio" maxlength="1000" placeholder="Tell the community about your experience and interests"></textarea></div>
+<p id="profileMessage" class="message"></p><div class="row"><button id="cancelProfileBtn" type="button" class="btn secondary">Cancel</button><button id="saveProfileBtn" class="btn primary" type="submit">Submit profile</button></div>
+</form></section>
+</main><footer class="footer">© 2026 ANY JOB · Connect. Share. Grow.</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script><script src="common.js"></script><script src="profile.js"></script></body></html>
