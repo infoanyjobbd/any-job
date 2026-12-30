@@ -191,3 +191,112 @@ button {
     padding: 20px 8px;
   }
 }
+
+/* =====================================
+   ANY JOB - MEMBER PROFILE FORM
+===================================== */
+
+.registration-section {
+  display: block;
+  width: 100%;
+  padding: 35px 16px 100px;
+  box-sizing: border-box;
+}
+
+.registration-section[hidden] {
+  display: none !important;
+}
+
+.registration-card {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 28px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.registration-card h2 {
+  color: #1760d6;
+  margin: 0 0 10px;
+  font-size: 25px;
+}
+
+.registration-card p {
+  color: #667085;
+  line-height: 1.5;
+  margin-bottom: 22px;
+}
+
+#profileForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#profileForm label {
+  display: block;
+  font-weight: 600;
+  color: #263449;
+  margin-top: 8px;
+}
+
+#profileForm input,
+#profileForm textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  box-sizing: border-box;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #ffffff;
+  color: #222222;
+}
+
+#profileForm input:focus,
+#profileForm textarea:focus {
+  outline: none;
+  border-color: #1760d6;
+  box-shadow: 0 0 0 3px rgba(23,96,214,0.12);
+}
+
+#profileForm textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+#profileForm button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #1760d6;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#profileForm button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#profileMessage {
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .registration-card {
+    padding: 20px;
+  }
+
+  .registration-card h2 {
+    font-size: 22px;
+  }
+}
